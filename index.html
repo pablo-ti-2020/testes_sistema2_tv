@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Sistema QA</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #dcdcdc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* container */
+.card {
+  text-align: center;
+}
+
+/* títulos */
+h1 {
+  margin-bottom: 30px;
+}
+
+/* inputs */
+input {
+  display: block;
+  margin: 10px auto;
+  padding: 10px;
+  width: 250px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+/* botão */
+button {
+  margin-top: 15px;
+  padding: 10px 30px;
+  border: none;
+  background: #333;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* links */
+.link {
+  display: block;
+  margin-top: 15px;
+  font-size: 14px;
+  color: blue;
+  cursor: pointer;
+}
+
+/* esconder */
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="card">
+  <h1>Fazer login</h1>
+
+  <input id="loginEmail" placeholder="email">
+  <input id="loginPass" type="password" placeholder="senha">
+
+  <button onclick="login()">Entrar</button>
+
+  <span class="link" onclick="show('register')">Criar conta</span>
+  <span class="link" onclick="show('recover')">Recuperar senha</span>
+</div>
+
+<!-- CADASTRO -->
+<div id="register" class="card hidden">
+  <h1>Crie a sua conta</h1>
+
+  <input id="name" placeholder="Crie um nome de usuário">
+  <input id="email" placeholder="Crie um email">
+  <input id="password" type="password" placeholder="Crie uma senha">
+
+  <input id="question" placeholder="Pergunta secreta">
+  <input id="answer" placeholder="Resposta secreta">
+
+  <button onclick="register()">Criar</button>
+
+  <span class="link" onclick="show('login')">Já tem conta? Faz login!</span>
+</div>
+
+<!-- RECUPERAR -->
+<div id="recover" class="card hidden">
+  <h1>Recuperar senha</h1>
+
+  <input id="recoverEmail" placeholder="email">
+  <input id="recoverAnswer" placeholder="resposta secreta">
+
+  <button onclick="recover()">Recuperar</button>
+
+  <span class="link" onclick="show('login')">Voltar</span>
+</div>
+
+<!-- AREA SECRETA -->
+<div id="secret" class="card hidden">
+  <h1>🔒 Área secreta</h1>
+  <p>Você logou com sucesso!</p>
+
+  <button onclick="logout()">Sair</button>
+</div>
+
+<script>
+// banco mockado
+let users = [];
+
+// trocar tela
+function show(screen) {
+  document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+  document.getElementById(screen).classList.remove('hidden');
+}
+
+// cadastrar
+function register() {
+  const user = {
+    name: name.value,
+    email: email.value,
+    password: password.value,
+    question: question.value,
+    answer: answer.value
+  };
+
+  users.push(user);
+  alert("Conta criada!");
+  show('login');
+}
+
+// login
+function login() {
+  const user = users.find(u =>
+    u.email === loginEmail.value &&
+    u.password === loginPass.value
+  );
+
+  if (user) {
+    show('secret');
+  } else {
+    alert("Login inválido");
+  }
+}
+
+// recuperar senha
+function recover() {
+  const user = users.find(u => u.email === recoverEmail.value);
+
+  if (!user) {
+    alert("Email não encontrado");
+    return;
+  }
+
+  if (user.answer === recoverAnswer.value) {
+    alert("Sua senha é: " + user.password);
+    show('login');
+  } else {
+    alert("Resposta secreta incorreta");
+  }
+}
+
+// logout
+function logout() {
+  show('login');
+}
+</script>
+
+</body>
+</html>
